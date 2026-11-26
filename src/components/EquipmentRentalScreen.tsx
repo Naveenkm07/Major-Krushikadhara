@@ -45,6 +45,7 @@ const TYPES = [
   "Sprayer",
   "Harvester",
   "Cultivator",
+  "Other",
 ]
 
 type SortMode = "nearest" | "price" | "rating"
@@ -90,12 +91,21 @@ export default function EquipmentRentalScreen() {
       }
       if (availOnly && eq.availability !== "available") return false
       if (!q) return true
+      const translatedName = tx.name(eq.name).toLowerCase()
+      const translatedType = tx.type(eq.type).toLowerCase()
+      const translatedCrops = tx.crops(eq.crops).toLowerCase()
+      const translatedFuel = tx.fuel(eq.fuel).toLowerCase()
       return (
         eq.name.toLowerCase().includes(q) ||
+        translatedName.includes(q) ||
         eq.type.toLowerCase().includes(q) ||
+        translatedType.includes(q) ||
         eq.location.toLowerCase().includes(q) ||
         eq.owner.toLowerCase().includes(q) ||
-        eq.crops.toLowerCase().includes(q)
+        eq.crops.toLowerCase().includes(q) ||
+        translatedCrops.includes(q) ||
+        eq.fuel.toLowerCase().includes(q) ||
+        translatedFuel.includes(q)
       )
     })
 
@@ -106,7 +116,7 @@ export default function EquipmentRentalScreen() {
       return [...list].sort((a, b) => b.rating - a.rating || b.reviews - a.reviews)
     }
     return [...list].sort((a, b) => a.distanceKm - b.distanceKm)
-  }, [equipment, selectedType, availOnly, query, sortBy])
+  }, [equipment, selectedType, availOnly, query, sortBy, tx])
 
   async function handleGpsSort() {
     setGpsLoading(true)
@@ -138,7 +148,8 @@ export default function EquipmentRentalScreen() {
 
   function handleCallOwner(phone?: string) {
     if (!phone) return
-    Linking.openURL(`tel:${phone}`).catch(() => {})
+    const cleaned = phone.replace(/\D/g, "")
+    Linking.openURL(`tel:${cleaned}`).catch(() => {})
   }
 
   return (
@@ -378,15 +389,27 @@ export default function EquipmentRentalScreen() {
                     <View
                       style={[
                         styles.floatingAvailBadge,
-                        isAvailable ? styles.availGreen : styles.availBooked,
+                        item.rawAvailability === "MAINTENANCE"
+                          ? styles.availMaint
+                          : isAvailable
+                          ? styles.availGreen
+                          : styles.availBooked,
                       ]}
                     >
                       <Text
                         style={
-                          isAvailable ? styles.availGreenText : styles.availBookedText
+                          item.rawAvailability === "MAINTENANCE"
+                            ? styles.availMaintText
+                            : isAvailable
+                            ? styles.availGreenText
+                            : styles.availBookedText
                         }
                       >
-                        {isAvailable
+                        {item.rawAvailability === "MAINTENANCE"
+                          ? isKn
+                            ? "ದುರಸ್ತಿಯಲ್ಲಿದೆ"
+                            : "Maintenance"
+                          : isAvailable
                           ? isKn
                             ? "ಲಭ್ಯವಿದೆ"
                             : "Available"
@@ -805,6 +828,14 @@ const styles = StyleSheet.create({
     fontSize: 11,
     fontWeight: "700",
     color: "#b45309",
+  },
+  availMaint: {
+    backgroundColor: "#fee2e2",
+  },
+  availMaintText: {
+    fontSize: 11,
+    fontWeight: "700",
+    color: "#b91c1c",
   },
   ownerLine: {
     fontSize: 12,

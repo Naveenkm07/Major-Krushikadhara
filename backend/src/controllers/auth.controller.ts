@@ -142,7 +142,9 @@ export async function verifyOtpHandler(req: Request, res: Response) {
       })
     }
 
-    let isValidOtp = code === TEST_OTP
+    const isDemo = mobile === TEST_PHONE
+    let isValidOtp = isDemo && code === TEST_OTP
+
     const memOtp = inMemoryOtps.get(mobile)
     if (memOtp && memOtp.expiresAt > Date.now() && memOtp.otpCode === code) {
       isValidOtp = true
@@ -170,7 +172,7 @@ export async function verifyOtpHandler(req: Request, res: Response) {
               data: { verified: true },
             })
             .catch(() => {})
-        } else if (code !== TEST_OTP) {
+        } else if (!isDemo) {
           isValidOtp = false
         }
       }

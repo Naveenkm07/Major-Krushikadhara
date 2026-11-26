@@ -227,14 +227,33 @@ export const PRIVACY_POLICY_HTML = pageShell(
     <li><strong>Google Gemini API:</strong> AI plant pathology diagnosis and agronomist intelligence.</li>
     <li><strong>Sarvam AI:</strong> Indic voice recognition (Speech-to-Text) and natural voice synthesis (Text-to-Speech) for Kannada and English.</li>
     <li><strong>data.gov.in / National Informatics Centre (NIC):</strong> Daily wholesale commodity price data from verified APMC mandis.</li>
-    <li><strong>WeatherAPI.com:</strong> Hyperlocal agricultural weather forecasts and rainfall projections.</li>
-    <li><strong>Cloudinary:</strong> Secure cloud media storage for crop diagnostic photos.</li>
+    <li><strong>WeatherAPI.com &amp; Open-Meteo:</strong> Non-government meteorological APIs providing hyperlocal agricultural weather forecasts and rainfall projections.</li>
   </ul>
   <p>We do not share your mobile number, identity, or farm profile with external commercial marketing partners.</p>
 
-  <h2>6. Non-Government Entity Disclaimer</h2>
+  <h2>6. Non-Government Entity Disclaimer &amp; Complete Official Sources</h2>
   <div class="box-info">
-    <p style="margin:0;"><strong>Independent Agricultural Platform Disclaimer:</strong> KrushikaDhara is an independent decision-support platform created by NeedIO. It is <strong>NOT an official government entity, agency, or department</strong>, and is not affiliated with, endorsed by, or authorized by the Government of India, the Government of Karnataka, the Ministry of Agriculture &amp; Farmers Welfare, or any state agricultural department. Crop insurance calculations and scheme directories reference public information from official portals (<em>pmfby.gov.in</em>, <em>pmkisan.gov.in</em>, and <em>myscheme.gov.in</em>). Official applications and claim settlements must be submitted directly through official government portals.</p>
+    <p style="margin:0 0 8px;"><strong>Independent Agricultural Platform Disclaimer:</strong> KrushikaDhara is an independent decision-support platform created privately by NeedIO. It is <strong>NOT an official government entity, agency, or department</strong>, and is not affiliated with, endorsed by, or authorized by the Government of India, the Government of Karnataka, the Ministry of Agriculture &amp; Farmers Welfare, or any state agricultural department. Official applications, scheme approvals, and claim settlements must be completed directly on the official government portals listed below:</p>
+    <ul style="margin:6px 0 0;">
+      <li>PM-KISAN: <a href="https://pmkisan.gov.in" target="_blank" rel="noopener">https://pmkisan.gov.in</a></li>
+      <li>PMFBY Crop Insurance: <a href="https://pmfby.gov.in" target="_blank" rel="noopener">https://pmfby.gov.in</a></li>
+      <li>Karnataka FRUITS: <a href="https://fruits.karnataka.gov.in" target="_blank" rel="noopener">https://fruits.karnataka.gov.in</a></li>
+      <li>Karnataka K-KISAN: <a href="https://kkisan.karnataka.gov.in" target="_blank" rel="noopener">https://kkisan.karnataka.gov.in</a></li>
+      <li>Karnataka Samrakshane: <a href="https://samrakshane.karnataka.gov.in" target="_blank" rel="noopener">https://samrakshane.karnataka.gov.in</a></li>
+      <li>JanSamarth (KCC): <a href="https://www.jansamarth.in" target="_blank" rel="noopener">https://www.jansamarth.in</a></li>
+      <li>myScheme National Portal: <a href="https://www.myscheme.gov.in" target="_blank" rel="noopener">https://www.myscheme.gov.in</a></li>
+      <li>Soil Health Card: <a href="https://soilhealth.dac.gov.in" target="_blank" rel="noopener">https://soilhealth.dac.gov.in</a></li>
+      <li>PMKSY Micro-Irrigation: <a href="https://pmksy.gov.in" target="_blank" rel="noopener">https://pmksy.gov.in</a></li>
+      <li>SMAM Mechanization: <a href="https://agrimachinery.nic.in" target="_blank" rel="noopener">https://agrimachinery.nic.in</a></li>
+      <li>PM-KUSUM Solar Pumps: <a href="https://pmkusum.mnre.gov.in" target="_blank" rel="noopener">https://pmkusum.mnre.gov.in</a></li>
+      <li>PM-KMY Pension (MaanDhan): <a href="https://maandhan.in" target="_blank" rel="noopener">https://maandhan.in</a></li>
+      <li>NFSM Food Security Mission: <a href="https://nfsm.gov.in" target="_blank" rel="noopener">https://nfsm.gov.in</a></li>
+      <li>PKVY Organic (PGS-India): <a href="https://pgsindia-ncof.gov.in" target="_blank" rel="noopener">https://pgsindia-ncof.gov.in</a></li>
+      <li>AGMARKNET Mandi Portal: <a href="https://agmarknet.gov.in" target="_blank" rel="noopener">https://agmarknet.gov.in</a></li>
+      <li>Open Government Data (OGD) India: <a href="https://data.gov.in" target="_blank" rel="noopener">https://data.gov.in</a></li>
+      <li>Karnataka Dept. of Agriculture (Raita Mitra): <a href="https://raitamitra.karnataka.gov.in" target="_blank" rel="noopener">https://raitamitra.karnataka.gov.in</a></li>
+      <li>Ministry of Agriculture &amp; Farmers Welfare: <a href="https://agriwelfare.gov.in" target="_blank" rel="noopener">https://agriwelfare.gov.in</a></li>
+    </ul>
   </div>
 
   <h2>7. Children's Privacy</h2>

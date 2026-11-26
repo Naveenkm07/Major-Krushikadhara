@@ -48,12 +48,12 @@ const PRIVACY_SECTIONS: SectionItem[] = [
       "ನಿಮ್ಮ ಜಮೀನಿನ ದಾಖಲೆಗಳ ಸಂಪೂರ್ಣ ಹಕ್ಕು ನಿಮ್ಮದೇ ಆಗಿದೆ. ನೀವು ಯಾವುದೇ ಸಮಯದಲ್ಲಿ ಕೆಳಗಿನ ಬಟನ್ ಬಳಸಿ ನಿಮ್ಮ ಖಾತೆ ಮತ್ತು ಎಲ್ಲಾ ಡೇಟಾವನ್ನು ಶಾಶ್ವತವಾಗಿ ಅಳಿಸಬಹುದು.",
   },
   {
-    headingEn: "5. Non-Government Entity Disclaimer",
-    headingKn: "5. ಸರ್ಕಾರೇತರ ಸ್ವತಂತ್ರ ಸಂಸ್ಥೆ ಸೂಚನೆ",
+    headingEn: "5. Non-Government Entity Disclaimer & All Public Sources",
+    headingKn: "5. ಸರ್ಕಾರೇತರ ಸ್ವತಂತ್ರ ಸಂಸ್ಥೆ ಸೂಚನೆ ಮತ್ತು ಎಲ್ಲಾ ಅಧಿಕೃತ ಮೂಲಗಳು",
     bodyEn:
-      "KrushikaDhara is an independent farmer decision-support application developed by NeedIO. It is NOT an official government entity, and is NOT affiliated with, endorsed by, or authorized by the Government of India, the Government of Karnataka, or any state agricultural department. Crop insurance and scheme calculators reference public open data from official portals (pmfby.gov.in, pmkisan.gov.in, and myscheme.gov.in).",
+      "KrushikaDhara is an independent farmer decision-support application developed privately by NeedIO. It is NOT an official government entity, and is NOT affiliated with, endorsed by, or authorized by the Government of India, the Government of Karnataka, or any state agricultural department.\n\nAll government welfare scheme summaries and APMC mandi market prices are compiled exclusively from these 18 official public portals: (1) pmkisan.gov.in, (2) pmfby.gov.in, (3) fruits.karnataka.gov.in, (4) kkisan.karnataka.gov.in, (5) samrakshane.karnataka.gov.in, (6) jansamarth.in, (7) myscheme.gov.in, (8) soilhealth.dac.gov.in, (9) pmksy.gov.in, (10) agrimachinery.nic.in, (11) pmkusum.mnre.gov.in, (12) maandhan.in, (13) nfsm.gov.in, (14) pgsindia-ncof.gov.in, (15) agmarknet.gov.in, (16) data.gov.in, (17) raitamitra.karnataka.gov.in, and (18) agriwelfare.gov.in. Hyperlocal weather forecasts are retrieved from non-government APIs (weatherapi.com and open-meteo.com).",
     bodyKn:
-      "ಕೃಷಿಕಧಾರಾ ಸ್ವತಂತ್ರ ಕೃಷಿ ಮಾರ್ಗದರ್ಶಿ ಆ್ಯಪ್ ಆಗಿದ್ದು, ಯಾವುದೇ ಸರ್ಕಾರಿ ಇಲಾಖೆ ಅಥವಾ ಸರ್ಕಾರದೊಂದಿಗೆ ನೇರ ಸಂಬಂಧ ಹೊಂದಿಲ್ಲ. PM-Kisan ಮತ್ತು ಬೆಳೆ ವಿಮೆ ವಿವರಗಳು ಸಾರ್ವಜನಿಕ pmfby.gov.in ಹಾಗೂ myscheme.gov.in ಮಾಹಿತಿಯನ್ನು ಆಧರಿಸಿವೆ.",
+      "ಕೃಷಿಕಧಾರಾ NeedIO ನಿರ್ಮಿಸಿದ ಸ್ವತಂತ್ರ ಕೃಷಿ ಮಾರ್ಗದರ್ಶಿ ಆ್ಯಪ್ ಆಗಿದ್ದು, ಯಾವುದೇ ಸರ್ಕಾರಿ ಇಲಾಖೆ ಅಥವಾ ಸರ್ಕಾರದೊಂದಿಗೆ ಸಂಬಂಧ ಹೊಂದಿಲ್ಲ. ಆ್ಯಪ್‌ನಲ್ಲಿನ ಎಲ್ಲಾ ಯೋಜನೆ ಹಾಗೂ ಮಂಡಿ ದತ್ತಾಂಶವನ್ನು ಈ 18 ಅಧಿಕೃತ ಸಾರ್ವಜನಿಕ ಪೋರ್ಟಲ್‌ಗಳಿಂದ ಮಾತ್ರ ಸಂಗ್ರಹಿಸಲಾಗಿದೆ: pmkisan.gov.in, pmfby.gov.in, fruits.karnataka.gov.in, kkisan.karnataka.gov.in, samrakshane.karnataka.gov.in, jansamarth.in, myscheme.gov.in, soilhealth.dac.gov.in, pmksy.gov.in, agrimachinery.nic.in, pmkusum.mnre.gov.in, maandhan.in, nfsm.gov.in, pgsindia-ncof.gov.in, agmarknet.gov.in, data.gov.in, raitamitra.karnataka.gov.in, ಮತ್ತು agriwelfare.gov.in. ಹವಾಮಾನ ಮುನ್ಸೂಚನೆಯು ಸರ್ಕಾರೇತರ API ಗಳಿಂದ (weatherapi.com, open-meteo.com) ಬರುತ್ತದೆ.",
   },
 ]
 
@@ -78,9 +78,9 @@ const TERMS_SECTIONS: SectionItem[] = [
     headingEn: "3. PMFBY Insurance & Official Portals",
     headingKn: "3. ಬೆಳೆ ವಿಮೆ (PMFBY) ಮತ್ತು ಸರ್ಕಾರಿ ಯೋಜನೆಗಳು",
     bodyEn:
-      "Premium calculations, eligibility checks, and claim tracking assist farmers in organizing records. Official policy issuance, claim settlement, and DBT disbursements are governed solely by pmfby.gov.in, Karnataka Samrakshane, and respective government portals.",
+      "Premium calculations, eligibility checks, and claim tracking assist farmers in organizing records. Official policy issuance, claim settlement, and DBT disbursements are governed solely by pmfby.gov.in, samrakshane.karnataka.gov.in, and the specific official portal linked on each scheme card (see all 18 official portals listed in Privacy Policy Section 5).",
     bodyKn:
-      "ವಿಮಾ ಕಂತು ಲೆಕ್ಕಾಚಾರ ಮತ್ತು ದಾಖಲೆಗಳು ಪೂರ್ವಸಿದ್ಧತೆಗಾಗಿ ಮಾತ್ರ. ಅಂತಿಮ ಪಾಲಿಸಿ ಮತ್ತು ಪರಿಹಾರವನ್ನು ಅಧಿಕೃತ pmfby.gov.in ಹಾಗೂ ಸರ್ಕಾರಿ ಪೋರ್ಟಲ್‌ಗಳು ನಿರ್ಧರಿಸುತ್ತವೆ.",
+      "ವಿಮಾ ಕಂತು ಲೆಕ್ಕಾಚಾರ ಮತ್ತು ದಾಖಲೆಗಳು ಪೂರ್ವಸಿದ್ಧತೆಗಾಗಿ ಮಾತ್ರ. ಅಂತಿಮ ಪಾಲಿಸಿ ಮತ್ತು ಪರಿಹಾರವನ್ನು ಅಧಿಕೃತ pmfby.gov.in, samrakshane.karnataka.gov.in ಹಾಗೂ ಪ್ರತಿ ಯೋಜನೆಯ ಕಾರ್ಡ್‌ನಲ್ಲಿ ನೀಡಿರುವ ಅಧಿಕೃತ ಪೋರ್ಟಲ್‌ಗಳು (ಗೌಪ್ಯತಾ ನೀತಿಯಲ್ಲಿ ಪಟ್ಟಿ ಮಾಡಿದ 18 ಪೋರ್ಟಲ್‌ಗಳು) ಮಾತ್ರ ನಿರ್ಧರಿಸುತ್ತವೆ.",
   },
   {
     headingEn: "4. Grievance & Contact",

@@ -61,6 +61,25 @@ export const EQUIP_PRESET_IMAGES: Record<string, string> = {
     "https://images.unsplash.com/photo-1530267981375-f0de937f5f13?w=600&h=420&fit=crop&auto=format",
 }
 
+export function calculateHaversineDistance(
+  lat1: number,
+  lon1: number,
+  lat2: number,
+  lon2: number
+): number {
+  const R = 6371
+  const dLat = ((lat2 - lat1) * Math.PI) / 180
+  const dLon = ((lon2 - lon1) * Math.PI) / 180
+  const a =
+    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos((lat1 * Math.PI) / 180) *
+      Math.cos((lat2 * Math.PI) / 180) *
+      Math.sin(dLon / 2) *
+      Math.sin(dLon / 2)
+  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a))
+  return Math.round(R * c * 10) / 10
+}
+
 const seedEquipment: Equipment[] = [
   {
     id: "eq-mandya-1",
@@ -69,6 +88,8 @@ const seedEquipment: Equipment[] = [
     owner: "Ramesh Kumar",
     ownerPhone: "9845011122",
     location: "Mandya",
+    latitude: 12.5218,
+    longitude: 76.8951,
     distanceKm: 3,
     pricePerDay: 1200,
     availability: "available",
@@ -95,6 +116,8 @@ const seedEquipment: Equipment[] = [
     owner: "Shankar Gowda",
     ownerPhone: "9845022233",
     location: "Maddur",
+    latitude: 12.5844,
+    longitude: 77.0453,
     distanceKm: 8,
     pricePerDay: 700,
     availability: "available",
@@ -119,6 +142,8 @@ const seedEquipment: Equipment[] = [
     owner: "Ravi Shetty",
     ownerPhone: "9845033344",
     location: "Srirangapatna",
+    latitude: 12.4227,
+    longitude: 76.6933,
     distanceKm: 12,
     pricePerDay: 500,
     availability: "booked",
@@ -143,6 +168,8 @@ const seedEquipment: Equipment[] = [
     owner: "Kumar Swamy",
     ownerPhone: "9845044455",
     location: "Mandya",
+    latitude: 12.524,
+    longitude: 76.899,
     distanceKm: 5,
     pricePerDay: 300,
     availability: "available",
@@ -167,6 +194,8 @@ const seedEquipment: Equipment[] = [
     owner: "Mahesh Nayak",
     ownerPhone: "9845055566",
     location: "Mysore",
+    latitude: 12.2958,
+    longitude: 76.6394,
     distanceKm: 22,
     pricePerDay: 2500,
     availability: "available",
@@ -194,6 +223,8 @@ const seedMine: Equipment[] = [
     owner: "Naveen Kumar KM",
     ownerPhone: "9591502209",
     location: "Mandya",
+    latitude: 12.5218,
+    longitude: 76.8951,
     distanceKm: 0,
     pricePerDay: 1200,
     availability: "available",
@@ -297,6 +328,32 @@ export function EquipmentProvider({ children }: { children: ReactNode }) {
         })
         if (res?.success) {
           applyServerState(res)
+        } else if (opts?.lat != null && opts?.lng != null) {
+          setEquipment((prev) =>
+            prev.map((item) => {
+              if (item.latitude != null && item.longitude != null) {
+                return {
+                  ...item,
+                  distanceKm: calculateHaversineDistance(opts.lat!, opts.lng!, item.latitude, item.longitude),
+                }
+              }
+              return item
+            })
+          )
+        }
+      } catch {
+        if (opts?.lat != null && opts?.lng != null) {
+          setEquipment((prev) =>
+            prev.map((item) => {
+              if (item.latitude != null && item.longitude != null) {
+                return {
+                  ...item,
+                  distanceKm: calculateHaversineDistance(opts.lat!, opts.lng!, item.latitude, item.longitude),
+                }
+              }
+              return item
+            })
+          )
         }
       } finally {
         if (!opts?.silent) setLoading(false)
@@ -411,6 +468,65 @@ export function EquipmentProvider({ children }: { children: ReactNode }) {
       setOwnerRequests((list) =>
         list.map((r) => (r.id === bookingId ? { ...r, status: lower } : r))
       )
+
+      const targetReq =
+        ownerRequests.find((r) => r.id === bookingId) ||
+        rentals.find((r) => r.id === bookingId)
+      const targetEqId = targetReq?.equipmentId
+
+      if (targetEqId) {
+        if (statusUpper === "APPROVED" || statusUpper === "ACTIVE") {
+          const markBooked = (e: Equipment) =>
+            e.id === targetEqId
+              ? { ...e, availability: "booked" as const, rawAvailability: "BOOKED" as const }
+              : e
+          setEquipment((list) => list.map(markBooked))
+          setMine((list) => list.map(markBooked))
+        } else if (
+          statusUpper === "COMPLETED" ||
+          statusUpper === "REJECTED" ||
+          statusUpper === "CANCELLED"
+        ) {
+          const markAvail = (e: Equipment) =>
+            e.id === targetEqId
+              ? { ...e, availability: "available" as const, rawAvailability: "AVAILABLE" as const }
+              : e
+          setEquipment((list) => list.map(markAvail))
+          setMine((list) => list.map(markAvail))
+        }
+      }
+
+      setStats((prev) => {
+        const amt = targetReq?.total || 0
+        if (statusUpper === "APPROVED") {
+          return {
+            ...prev,
+            pendingCount: Math.max(0, prev.pendingCount - 1),
+            approvedEarnings: prev.approvedEarnings + amt,
+          }
+        }
+        if (statusUpper === "ACTIVE") {
+          return {
+            ...prev,
+            activeCount: prev.activeCount + 1,
+          }
+        }
+        if (statusUpper === "COMPLETED") {
+          return {
+            ...prev,
+            activeCount: Math.max(0, prev.activeCount - 1),
+            completedCount: prev.completedCount + 1,
+            completedEarnings: prev.completedEarnings + amt,
+          }
+        }
+        if (statusUpper === "REJECTED" || statusUpper === "CANCELLED") {
+          return {
+            ...prev,
+            pendingCount: Math.max(0, prev.pendingCount - 1),
+          }
+        }
+        return prev
+      })
     }
   }
 

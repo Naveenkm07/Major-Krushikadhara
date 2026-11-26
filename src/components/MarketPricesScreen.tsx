@@ -11,6 +11,7 @@ import {
 import { useLang } from "../i18n"
 import { useProfile } from "../profile"
 import DetailShell from "./DetailShell"
+import NonGovtDisclaimer from "./NonGovtDisclaimer"
 import {
   MapPin,
   Clock,
@@ -239,11 +240,11 @@ export default function MarketPricesScreen() {
       title={isKn ? "ಹತ್ತಿರದ ಎಪಿಎಂಸಿ & ಬೆಳೆ ದರಗಳು" : "Nearby Mandis & Crop Prices"}
       subtitle={
         isKn
-          ? "ಜಿಪಿಎಸ್ ಆಧರಿತ 50 ಕಿ.ಮೀ ವ್ಯಾಪ್ತಿಯ ಅಧಿಕೃತ ಸರ್ಕಾರಿ ಮಾರುಕಟ್ಟೆಗಳು"
-          : "GPS-Discovered Agricultural Markets within Radius"
+          ? "ಜಿಪಿಎಸ್ ಆಧಾರಿತ ಸಮೀಪದ ಸಾರ್ವಜನಿಕ ಎಪಿಎಂಸಿ ಮಾರುಕಟ್ಟೆ ದರಗಳು"
+          : "GPS-Discovered Public APMC Agricultural Markets"
       }
     >
-      {/* 1. Official Government AGMARKNET Source Badge */}
+      {/* 1. Public AGMARKNET Market Telemetry & Disclaimer */}
       <View style={styles.govtSourceCard}>
         <View style={styles.govtBadgeLeft}>
           <View style={styles.govtIconCircle}>
@@ -252,17 +253,17 @@ export default function MarketPricesScreen() {
           <View style={styles.govtTextWrap}>
             <View style={styles.officialTagRow}>
               <Text style={styles.govtTitleText}>
-                {isKn ? "ಭಾರತ ಸರ್ಕಾರ · AGMARKNET" : "Govt of India · AGMARKNET"}
+                {isKn ? "ಮಾರುಕಟ್ಟೆ ದರಗಳು · AGMARKNET" : "Mandi Ruling Prices · AGMARKNET"}
               </Text>
               <View style={styles.verifiedBadge}>
                 <ShieldCheck size={11} color="#166534" />
                 <Text style={styles.verifiedText}>
-                  {isKn ? "ಪರಿಶೀಲಿತ" : "Verified"}
+                  {isKn ? "ಸಾರ್ವಜನಿಕ ದತ್ತಾಂಶ" : "Public Data"}
                 </Text>
               </View>
             </View>
             <Text style={styles.govtSubText}>
-              {isKn ? "ಅಧಿಕೃತ ಸಗಟು ಮಾರುಕಟ್ಟೆ ನೇರ ದರಗಳು" : "Official wholesale ruling prices from data.gov.in"}
+              {isKn ? "ಸಾರ್ವಜನಿಕ data.gov.in & agmarknet.gov.in ದರಗಳು · ಸರ್ಕಾರೇತರ ಆ್ಯಪ್" : "Compiled from public data.gov.in & agmarknet.gov.in · Independent App"}
             </Text>
           </View>
         </View>
@@ -279,6 +280,8 @@ export default function MarketPricesScreen() {
           )}
         </TouchableOpacity>
       </View>
+
+      <NonGovtDisclaimer isKn={isKn} variant="market" />
 
       {/* 2. Farmer GPS Location Status & Selector Card */}
       <View style={styles.locationCard}>
@@ -648,7 +651,7 @@ export default function MarketPricesScreen() {
                       <View style={styles.verifiedTag}>
                         <CheckCircle2 size={11} color="#15803d" />
                         <Text style={styles.verifiedTagText}>
-                          {isKn ? "ಅಧಿಕೃತ APMC" : "Verified APMC"}
+                          {isKn ? "ಸಾರ್ವಜನಿಕ APMC" : "Public APMC"}
                         </Text>
                       </View>
                     )}
@@ -718,8 +721,8 @@ export default function MarketPricesScreen() {
                       ? "data.gov.in · ಲೈವ್"
                       : "data.gov.in · Live"
                     : isKn
-                    ? "ಅಧಿಕೃತ APMC"
-                    : "Verified APMC"}
+                    ? "ಸಾರ್ವಜನಿಕ APMC"
+                    : "Public APMC"}
                 </Text>
               </View>
             </View>

@@ -4,6 +4,7 @@ import { useInsurance } from "../insurance"
 import { useNav } from "../nav"
 import DetailShell from "./DetailShell"
 import { FadeSlideIn, ScalePressable } from "./Motion"
+import NonGovtDisclaimer from "./NonGovtDisclaimer"
 import {
   ShieldCheck,
   CheckCircle2,
@@ -91,6 +92,8 @@ export default function CropInsuranceScreen() {
 
   return (
     <DetailShell title={ins.title} subtitle={ins.subtitle}>
+      <NonGovtDisclaimer isKn={isKn} variant="insurance" />
+
       {/* Active Policy Card */}
       {activePolicy ? (
         <TouchableOpacity

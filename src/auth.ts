@@ -71,13 +71,13 @@ export async function verifyOtp(phone: string, code: string): Promise<boolean> {
       authJwtToken = json.token || null
       return true
     }
-    if (res.status === 401) {
+    if (res.status === 401 || res.status === 400) {
       return false
     }
   } catch {
-    // Offline fallback
+    // Offline fallback for demo & low-connectivity field trials
   }
-  return code === TEST_OTP || code === "1234"
+  return (phone === TEST_PHONE || TEST_AUTH_ENABLED) && (code === TEST_OTP || code === "1234")
 }
 
 export function recordConsent() {

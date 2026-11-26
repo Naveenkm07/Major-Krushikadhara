@@ -22,6 +22,7 @@ import {
 import { useProfile } from "../profile"
 import { fmt, useLang } from "../i18n"
 import DetailShell from "./DetailShell"
+import NonGovtDisclaimer from "./NonGovtDisclaimer"
 import {
   CheckCircle2,
   AlertTriangle,
@@ -121,6 +122,8 @@ export function EligibilityScreen() {
         </View>
       }
     >
+      <NonGovtDisclaimer isKn={isKn} variant="insurance" />
+
       <View style={styles.card}>
         <View style={styles.eligibleBadge}>
           {isEligible ? (
@@ -301,6 +304,8 @@ export function InsurancePlanScreen() {
       title={isKn ? "ಲಭ್ಯವಿರುವ ವಿಮಾ ಯೋಜನೆಗಳು" : "Available Insurance Plans"}
       subtitle={`${localizeSeason(selectedSeason, isKn)} ${currentYear}`}
     >
+      <NonGovtDisclaimer isKn={isKn} variant="insurance" />
+
       {/* Season & Crop Selectors */}
       <View style={styles.card}>
         <Text style={styles.label}>
@@ -485,6 +490,8 @@ export function InsuranceApplicationScreen() {
         </View>
       }
     >
+      <NonGovtDisclaimer isKn={isKn} variant="insurance" />
+
       <View style={styles.card}>
         <Text style={styles.label}>
           {isKn ? "ಸರ್ವೆ ಸಂಖ್ಯೆ (ಪಹಣಿ / RTC)" : "Survey Number (Pahani / RTC)"}

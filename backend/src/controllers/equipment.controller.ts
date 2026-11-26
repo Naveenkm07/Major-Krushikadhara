@@ -400,6 +400,42 @@ export async function createEquipmentBooking(req: Request, res: Response) {
       Number(farmer.longitude || 76.8958)
     )
 
+    // Best-effort sync to Neon PostgreSQL when online
+    withDbRetry(async () => {
+      await prisma.rentalBooking.upsert({
+        where: { id: booking.id },
+        update: {
+          status: booking.status,
+          startDate: new Date(booking.startDate),
+          endDate: new Date(booking.endDate),
+          totalDays: booking.totalDays,
+          pricePerDay: booking.pricePerDay,
+          deliveryFee: booking.deliveryFee,
+          operatorFee: booking.operatorFee,
+          totalAmount: booking.totalAmount,
+          pickupMode: booking.pickupMode,
+          operatorIncluded: booking.operatorIncluded,
+          notes: booking.notes,
+        },
+        create: {
+          id: booking.id,
+          equipmentId: booking.equipmentId,
+          renterId: farmer.id,
+          startDate: new Date(booking.startDate),
+          endDate: new Date(booking.endDate),
+          totalDays: booking.totalDays,
+          pricePerDay: booking.pricePerDay,
+          deliveryFee: booking.deliveryFee,
+          operatorFee: booking.operatorFee,
+          totalAmount: booking.totalAmount,
+          pickupMode: booking.pickupMode,
+          operatorIncluded: booking.operatorIncluded,
+          notes: booking.notes,
+          status: booking.status,
+        },
+      })
+    }, "equipment.createBooking").catch(() => {})
+
     return res.status(201).json({
       success: true,
       booking: formatBookingAsRental(booking),
@@ -436,6 +472,16 @@ export async function updateEquipmentBookingStatus(req: Request, res: Response) 
       Number(farmer.latitude || 12.5244),
       Number(farmer.longitude || 76.8958)
     )
+
+    // Best-effort sync to Neon PostgreSQL when online
+    withDbRetry(async () => {
+      await prisma.rentalBooking.updateMany({
+        where: { id: bookingId },
+        data: {
+          status: updated.status,
+        },
+      })
+    }, "equipment.updateBookingStatus").catch(() => {})
 
     return res.json({
       success: true,
@@ -479,6 +525,17 @@ export async function reviewEquipmentBooking(req: Request, res: Response) {
   const lat = Number(farmer.latitude || 12.5244)
   const lng = Number(farmer.longitude || 76.8958)
   const state = getFallbackEquipmentState(mobile, lat, lng)
+
+  // Best-effort sync to Neon PostgreSQL when online
+  withDbRetry(async () => {
+    await prisma.rentalBooking.updateMany({
+      where: { id: bookingId },
+      data: {
+        rating: Math.round(rating),
+        reviewComment: comment || null,
+      },
+    })
+  }, "equipment.reviewBooking").catch(() => {})
 
   return res.json({
     success: true,

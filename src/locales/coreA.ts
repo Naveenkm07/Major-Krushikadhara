@@ -34,7 +34,7 @@ export const en = {
   },
   home: {
     scanCrop: "Scan Crop",
-    govSchemes: "Gov Schemes",
+    govSchemes: "Agri Schemes",
     farmInsights: "Farm Insights",
     market: "Market",
     insurance: "Insurance",
@@ -225,7 +225,7 @@ export const kn: typeof en = {
   },
   home: {
     scanCrop: "ಬೆಳೆ ಸ್ಕ್ಯಾನ್",
-    govSchemes: "ಸರ್ಕಾರಿ ಯೋಜನೆ",
+    govSchemes: "ರೈತ ಯೋಜನೆ",
     farmInsights: "ಕೃಷಿ ಒಳನೋಟ",
     market: "ಮಾರುಕಟ್ಟೆ",
     insurance: "ವಿಮೆ",

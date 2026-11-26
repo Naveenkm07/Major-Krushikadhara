@@ -7,12 +7,14 @@ import {
   TouchableOpacity,
   StyleSheet,
   RefreshControl,
+  Linking,
 } from "react-native"
 import { useSafeAreaInsets } from "react-native-safe-area-context"
 import { useLang } from "../i18n"
 import { useNav } from "../nav"
 import { useProfile } from "../profile"
 import { FadeSlideIn } from "./Motion"
+import NonGovtDisclaimer from "./NonGovtDisclaimer"
 import {
   getCachedSchemes,
   openOfficialPortalUrl,
@@ -37,6 +39,7 @@ import {
   CheckCircle2,
   X,
   RefreshCw,
+  AlertCircle,
 } from "lucide-react-native"
 
 type FilterTab =
@@ -217,8 +220,8 @@ export default function GovtSchemesScreen() {
                   ? "ಆಫ್‌ಲೈನ್"
                   : "Offline"
                 : isKn
-                ? "ಅಧಿಕೃತ ಲಿಂಕ್"
-                : "Verified URLs"}
+                ? "ಅಧಿಕೃತ ಪೋರ್ಟಲ್‌ಗಳು"
+                : "Source Portals"}
             </Text>
           </TouchableOpacity>
         </View>
@@ -303,6 +306,9 @@ export default function GovtSchemesScreen() {
           />
         }
       >
+        {/* Prominent Non-Government Disclaimer Banner (Policy Mandated) */}
+        <NonGovtDisclaimer isKn={isKn} variant="schemes-top" />
+
         {filtered.length === 0 ? (
           <View style={styles.emptyCard}>
             <Landmark size={34} color="#9ca3af" />
@@ -487,6 +493,8 @@ export default function GovtSchemesScreen() {
                 </FadeSlideIn>
               )
             })}
+            {/* Prominent Government Disclaimer & Exhaustive Official Sources Card */}
+            <NonGovtDisclaimer isKn={isKn} variant="schemes-full" />
           </View>
         )}
       </ScrollView>
@@ -851,5 +859,76 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontWeight: "bold",
     color: "#256428",
+  },
+  disclaimerCard: {
+    backgroundColor: "#fffbeb",
+    borderWidth: 1,
+    borderColor: "#fde68a",
+    borderRadius: 16,
+    padding: 14,
+    marginTop: 8,
+    marginBottom: 24,
+  },
+  disclaimerHeaderRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 6,
+    marginBottom: 6,
+  },
+  disclaimerTitle: {
+    fontSize: 13,
+    fontWeight: "bold",
+    color: "#92400e",
+  },
+  disclaimerText: {
+    fontSize: 11,
+    lineHeight: 16,
+    color: "#78350f",
+    marginBottom: 10,
+  },
+  sourceLinksGrid: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    gap: 6,
+  },
+  sourcePill: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 4,
+    backgroundColor: "#ffffff",
+    borderWidth: 1,
+    borderColor: "#bbf7d0",
+    paddingHorizontal: 8,
+    paddingVertical: 5,
+    borderRadius: 8,
+  },
+  sourcePillText: {
+    fontSize: 11,
+    fontWeight: "600",
+    color: "#15803d",
+  },
+  topDisclaimerCard: {
+    backgroundColor: "#fffbeb",
+    borderWidth: 1,
+    borderColor: "#fde68a",
+    borderRadius: 14,
+    padding: 12,
+    marginBottom: 12,
+  },
+  topDisclaimerRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 6,
+    marginBottom: 4,
+  },
+  topDisclaimerTitle: {
+    fontSize: 12,
+    fontWeight: "bold",
+    color: "#92400e",
+  },
+  topDisclaimerBody: {
+    fontSize: 11,
+    lineHeight: 16,
+    color: "#78350f",
   },
 })

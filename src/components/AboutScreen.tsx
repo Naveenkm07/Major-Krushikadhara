@@ -3,6 +3,7 @@ import { useLang } from "../i18n"
 import { useNav } from "../nav"
 import DetailShell from "./DetailShell"
 import { FadeSlideIn, ScalePressable } from "./Motion"
+import NonGovtDisclaimer from "./NonGovtDisclaimer"
 import { Sprout, ShieldCheck, Award, Lock, FileText, ChevronRight } from "lucide-react-native"
 
 export default function AboutScreen() {
@@ -27,15 +28,19 @@ export default function AboutScreen() {
           <Text style={styles.appName}>KrushikaDhara</Text>
           <Text style={styles.appKannada}>ಕೃಷಿಕಧಾರಾ</Text>
           <Text style={styles.versionBadge}>
-            v1.0.0 ({isKn ? "ಉತ್ಪಾದನಾ ಆವೃತ್ತಿ" : "Production Release"})
+            v1.0.3 ({isKn ? "ಉತ್ಪಾದನಾ ಆವೃತ್ತಿ" : "Production Release"})
           </Text>
 
           <Text style={styles.desc}>
             {isKn
-              ? "ಕೃಷಿಕಧಾರಾ ಕರ್ನಾಟಕ ಮತ್ತು ಭಾರತದ ರೈತರಿಗಾಗಿ ವಿಶೇಷವಾಗಿ ನಿರ್ಮಿಸಲಾದ ಡಿಜಿಟಲ್ ಕೃಷಿ ಸಹಾಯಕ. ಇದು YOLO11s TFLite ಕೀಟ ಪತ್ತೆ, ನೇರ APMC ಮಂಡಿ ದರ, ಹವಾಮಾನ ಮುನ್ಸೂಚನೆ, ಸರ್ವಂ AI ಕನ್ನಡ ಧ್ವನಿ ಸಹಾಯ, ಯಂತ್ರ ಬಾಡಿಗೆ ಮತ್ತು ಸರ್ಕಾರಿ ಯೋಜನೆಗಳನ್ನು ಒಂದೇ ವೇದಿಕೆಯಲ್ಲಿ ನೀಡುತ್ತದೆ."
-              : "KrushikaDhara is a comprehensive digital assistant built specifically for farmers in Karnataka and across India — uniting YOLO11s TFLite pest detection, live APMC Mandi rates, agricultural weather, Kannada Voice AI, equipment rentals, and government schemes."}
+              ? "ಕೃಷಿಕಧಾರಾ NeedIO ನಿರ್ಮಿಸಿದ ಸ್ವತಂತ್ರ ಕೃಷಿ ಮಾರ್ಗದರ್ಶಿ ಆ್ಯಪ್ ಆಗಿದ್ದು, YOLO11s TFLite ಕೀಟ ಪತ್ತೆ, ಸಾರ್ವಜನಿಕ APMC ಮಂಡಿ ದರ, ಹವಾಮಾನ ಮುನ್ಸೂಚನೆ, ಕನ್ನಡ ಧ್ವನಿ ಸಹಾಯ, ಯಂತ್ರ ಬಾಡಿಗೆ ಮತ್ತು ಸಾರ್ವಜನಿಕ ಯೋಜನೆಗಳ ಮಾಹಿತಿಯನ್ನು ಒಂದೇ ವೇದಿಕೆಯಲ್ಲಿ ನೀಡುತ್ತದೆ."
+              : "KrushikaDhara is an independent digital assistant developed by NeedIO for Indian farmers — uniting YOLO11s TFLite pest detection, public APMC Mandi rates, agricultural weather, Kannada Voice AI, equipment rentals, and public scheme directories."}
           </Text>
         </View>
+      </FadeSlideIn>
+
+      <FadeSlideIn delay={60}>
+        <NonGovtDisclaimer isKn={isKn} variant="about" />
       </FadeSlideIn>
 
       <FadeSlideIn delay={90}>
@@ -44,12 +49,12 @@ export default function AboutScreen() {
             <ShieldCheck size={20} color="#256428" />
             <View style={styles.featureText}>
               <Text style={styles.featureTitle}>
-                {isKn ? "ಸರ್ಕಾರಿ ಯೋಜನೆಗಳ ಏಕೀಕರಣ" : "Government Portal Aligned"}
+                {isKn ? "ಸಾರ್ವಜನಿಕ ಯೋಜನೆಗಳ ಮಾಹಿತಿ ನಿರ್ದೇಶಿಕೆ" : "Public Scheme Information Directory"}
               </Text>
               <Text style={styles.featureDesc}>
                 {isKn
-                  ? "PM-KISAN, PMFBY ಮತ್ತು ಕರ್ನಾಟಕ ರೈತ ಸಿರಿ ಮಾರ್ಗದರ್ಶಿಗಳಿಗೆ ಅನುಗುಣವಾಗಿದೆ"
-                  : "Aligned with PM-KISAN, PMFBY & Karnataka Raitha Siri portals"}
+                  ? "ಸರ್ಕಾರೇತರ ಸ್ವತಂತ್ರ ಆ್ಯಪ್ · ಮೇಲೆ ಪಟ್ಟಿ ಮಾಡಿದ 18 ಅಧಿಕೃತ ಸಾರ್ವಜನಿಕ ಪೋರ್ಟಲ್‌ಗಳ ನೇರ ಉಲ್ಲೇಖ"
+                  : "Non-government reference aid linking directly to the 18 official portals disclosed above"}
               </Text>
             </View>
           </View>

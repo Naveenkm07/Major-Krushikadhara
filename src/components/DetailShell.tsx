@@ -21,12 +21,14 @@ export default function DetailShell({
   action,
   footer,
   children,
+  onBack,
 }: {
   title: string
   subtitle?: string
   action?: ReactNode
   footer?: ReactNode
   children: ReactNode
+  onBack?: () => void
 }) {
   const { back } = useNav()
   const { t } = useLang()
@@ -77,7 +79,7 @@ export default function DetailShell({
         >
           <View style={styles.headerRow}>
             <ScalePressable
-              onPress={back}
+              onPress={onBack ?? back}
               scaleTo={0.9}
               style={styles.backButton}
               accessibilityLabel={t.x.coreA.common.back || "Back"}

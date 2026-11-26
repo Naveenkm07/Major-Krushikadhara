@@ -237,8 +237,8 @@ export default function SchemeDetailScreen() {
                   ? "ಅರ್ಜಿ ಸಲ್ಲಿಸಿದೆ"
                   : "Applied"
                 : isKn
-                ? "ಅರ್ಜಿ ಗುರುತಿಸಿ"
-                : "Mark Applied"}
+                  ? "ಅರ್ಜಿ ಗುರುತಿಸಿ"
+                  : "Mark Applied"}
             </Text>
           </TouchableOpacity>
         </View>
@@ -272,8 +272,8 @@ export default function SchemeDetailScreen() {
                     ? "ಕರ್ನಾಟಕ ರಾಜ್ಯ ಯೋಜನೆ"
                     : "Government of Karnataka"
                   : isKn
-                  ? "ಭಾರತ ಸರ್ಕಾರದ ಯೋಜನೆ"
-                  : "Government of India"}
+                    ? "ಭಾರತ ಸರ್ಕಾರದ ಯೋಜನೆ"
+                    : "Government of India"}
               </Text>
             </View>
 
@@ -334,6 +334,21 @@ export default function SchemeDetailScreen() {
         </Text>
       </View>
 
+      {/* Prominent Non-Government Disclaimer Banner (Policy Mandated) */}
+      <View style={styles.disclaimerBannerCard}>
+        <View style={styles.disclaimerBannerRow}>
+          <Shield size={15} color="#b45309" />
+          <Text style={styles.disclaimerBannerTitle}>
+            {isKn ? "ಸರ್ಕಾರೇತರ ಸ್ವತಂತ್ರ ಮಾಹಿತಿ ಸೂಚನೆ" : "Non-Government Independent Information"}
+          </Text>
+        </View>
+        <Text style={styles.disclaimerBannerBody}>
+          {isKn
+            ? "ಕೃಷಿಕಧಾರಾ ಯಾವುದೇ ಸರ್ಕಾರಿ ಇಲಾಖೆಯನ್ನು ಪ್ರತಿನಿಧಿಸುವುದಿಲ್ಲ. ಯೋಜನೆಗಳ ಸೌಲಭ್ಯ, ಪರಿಶೀಲನೆ ಮತ್ತು ಅನುದಾನಗಳು ನೇರವಾಗಿ ಕೆಳಗಿನ ಅಧಿಕೃತ ಸರ್ಕಾರಿ ಪೋರ್ಟಲ್ ಮೂಲಕವೇ ನಡೆಯುತ್ತವೆ."
+            : "KrushikaDhara does NOT represent or affiliate with any government entity. Application processing, eligibility verification, and disbursements are executed exclusively by official government authorities through the portal linked below."}
+        </Text>
+      </View>
+
       {/* Verified Official Portals & Helpline Card */}
       <View style={styles.card}>
         <View style={styles.sectionHeaderRow}>
@@ -342,7 +357,7 @@ export default function SchemeDetailScreen() {
           </Text>
           <View style={styles.verifiedBadge}>
             <Text style={styles.verifiedBadgeText}>
-              {isKn ? "ಪರಿಶೀಲಿತ .gov.in" : "Verified Live"}
+              {isKn ? "ಅಧಿಕೃತ .gov.in" : "Official Source"}
             </Text>
           </View>
         </View>
@@ -907,5 +922,29 @@ const styles = StyleSheet.create({
   },
   markAppliedTextDone: {
     color: "#ffffff",
+  },
+  disclaimerBannerCard: {
+    backgroundColor: "#fffbeb",
+    borderWidth: 1,
+    borderColor: "#fde68a",
+    borderRadius: 14,
+    padding: 12,
+    marginBottom: 14,
+  },
+  disclaimerBannerRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 6,
+    marginBottom: 4,
+  },
+  disclaimerBannerTitle: {
+    fontSize: 12,
+    fontWeight: "bold",
+    color: "#92400e",
+  },
+  disclaimerBannerBody: {
+    fontSize: 11,
+    lineHeight: 16,
+    color: "#78350f",
   },
 })

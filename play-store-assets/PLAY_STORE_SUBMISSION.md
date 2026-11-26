@@ -20,17 +20,44 @@ Ready-to-paste fields and assets for releasing `com.krushikadhara.app` on Google
 ### Short Description (max 80 chars — 74 chars)
 `AI Crop Pest Scan, Live APMC Mandi Prices, Kannada Voice AI & Weather App`
 
-### Full Description (concise, compliant)
-KrushikaDhara is a bilingual (English & Kannada) smart farming companion built to support Indian farmers across every crop stage.
+### Full Description (Google Play Policy Compliant)
+```text
+IMPORTANT DISCLAIMER — NOT A GOVERNMENT ENTITY:
+KrushikaDhara is an independent agricultural decision-support app developed privately by NeedIO. KrushikaDhara is NOT affiliated with, associated with, authorized by, endorsed by, or officially connected with any government entity, ministry, or agency. This app does NOT represent a government entity or provide official government services. Official scheme applications and claim settlements must be submitted directly through the official portals listed below.
+
+KrushikaDhara is a bilingual (English & Kannada) farming companion for Indian farmers.
 
 Key Features:
-• AI Pest & Disease Scanner: Capture or upload crop leaf photos for instant AI identification along with organic and chemical dosage guidance.
-• Live APMC Mandi Prices: Discover nearby verified APMC mandis within 50 km via GPS and compare daily commodity rates.
-• Kannada & English Voice AI Agronomist: Ask farming questions by voice or text and listen to spoken Kannada/English responses.
-• Hyperlocal Weather & Spray Advisories: 3-day & hourly weather forecasts with spraying suitability alerts.
-• Crop Stage Tracker: Stage-by-stage advisories from sowing to harvest for Paddy, Ragi, Tomato, Sugarcane, Maize, and more.
-• PMFBY Insurance & Government Schemes: Premium calculator, document checklist, claim readiness tracker, and central/state farmer scheme directory (references public information from pmfby.gov.in and myscheme.gov.in; not an official government app).
-• Nearby Equipment Rental: Browse tractors, harvesters, drones, and sprayers or list your own farm machinery.
+• AI Pest & Disease Scanner: Capture or upload crop leaf photos for instant AI-based pest/disease identification and dosage guidance.
+• Live APMC Mandi Prices: View nearby APMC wholesale prices (sourced exclusively from data.gov.in and agmarknet.gov.in) and haulage estimates.
+• Kannada & English Voice AI Agronomist: Ask farming questions by voice or text in Kannada or English.
+• Weather & Spray Advisories: 3-day and hourly weather forecasts sourced from non-government meteorological APIs (https://www.weatherapi.com and https://open-meteo.com).
+• Crop Stage Tracker: Stage-by-stage guidance from sowing to harvest for Paddy, Ragi, Tomato, Sugarcane, Maize, and vegetables.
+• Welfare Schemes & Crop Insurance Organizer: Informational checklists and direct links to the 18 official government portals listed below.
+• Equipment Rental Discovery: Browse local tractor, rotavator, sprayer, and harvester listings.
+
+COMPLETE LIST OF ALL 18 SOURCES OF GOVERNMENT INFORMATION:
+Every government scheme summary, eligibility checklist, and APMC mandi price displayed in KrushikaDhara is sourced exclusively from the following 18 official public government websites (no other government sources are used):
+
+1. Pradhan Mantri Kisan Samman Nidhi (PM-KISAN): https://pmkisan.gov.in
+2. Pradhan Mantri Fasal Bima Yojana (PMFBY): https://pmfby.gov.in
+3. Karnataka FRUITS Portal: https://fruits.karnataka.gov.in
+4. Karnataka K-KISAN Portal (Krishi Bhagya & Subsidies): https://kkisan.karnataka.gov.in
+5. Karnataka Samrakshane Crop Insurance Portal: https://samrakshane.karnataka.gov.in
+6. Kisan Credit Card (JanSamarth National Portal): https://www.jansamarth.in
+7. National Portal for Government Schemes (myScheme): https://www.myscheme.gov.in
+8. Soil Health Card Portal: https://soilhealth.dac.gov.in
+9. Pradhan Mantri Krishi Sinchayee Yojana (PMKSY): https://pmksy.gov.in
+10. Sub-Mission on Agricultural Mechanization (SMAM): https://agrimachinery.nic.in
+11. PM-KUSUM Solar Water Pump Portal (MNRE): https://pmkusum.mnre.gov.in
+12. Pradhan Mantri Kisan Maan Dhan Yojana (PM-KMY): https://maandhan.in
+13. National Food Security Mission (NFSM): https://nfsm.gov.in
+14. Paramparagat Krishi Vikas Yojana (PKVY / PGS-India): https://pgsindia-ncof.gov.in
+15. Directorate of Marketing & Inspection (AGMARKNET): https://agmarknet.gov.in
+16. Open Government Data (OGD) Platform India: https://data.gov.in
+17. Karnataka Dept. of Agriculture (Raita Mitra): https://raitamitra.karnataka.gov.in
+18. Ministry of Agriculture & Farmers Welfare (MoA&FW): https://agriwelfare.gov.in
+```
 
 ---
 

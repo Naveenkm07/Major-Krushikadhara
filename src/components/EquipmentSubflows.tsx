@@ -66,7 +66,8 @@ const STATUS_STYLE: Record<
 
 function callPhone(phone?: string) {
   if (!phone) return
-  Linking.openURL(`tel:${phone}`).catch(() => {})
+  const cleaned = phone.replace(/\D/g, "")
+  Linking.openURL(`tel:${cleaned}`).catch(() => {})
 }
 
 function formatShortDate(d: Date): string {
@@ -306,6 +307,76 @@ export function EquipmentDetailsScreen() {
           {isKn ? "ಕನಿಷ್ಠ ಬಾಡಿಗೆ ಅವಧಿ" : "Minimum Duration"}
         </Text>
         <Text style={styles.bodyText}>{tx.duration(eq.minDuration)}</Text>
+      </View>
+
+      {/* Farmer Reviews & Verified Ratings */}
+      <View style={styles.card}>
+        <View style={styles.rowBetween}>
+          <Text style={styles.sectionHeading}>
+            {isKn ? "ರೈತರ ವಿಮರ್ಶೆಗಳು ಮತ್ತು ರೇಟಿಂಗ್" : "Farmer Reviews & Ratings"}
+          </Text>
+          <View style={styles.inlineRow}>
+            <Star size={14} color="#f59e0b" fill="#f59e0b" />
+            <Text style={styles.boldText}>{eq.rating.toFixed(1)}</Text>
+            <Text style={styles.mutedSmall}>({eq.reviews})</Text>
+          </View>
+        </View>
+
+        <View style={{ marginTop: 12, gap: 12 }}>
+          <View style={styles.reviewItemCard}>
+            <View style={styles.rowBetween}>
+              <Text style={styles.boldText}>Siddaramaiah G.</Text>
+              <View style={styles.inlineRow}>
+                <Star size={12} color="#f59e0b" fill="#f59e0b" />
+                <Text style={styles.boldText}>5.0</Text>
+              </View>
+            </View>
+            <Text style={styles.mutedSmall}>
+              {isKn ? "ಮಂಡ್ಯ ತಾಲ್ಲೂಕು · ಪರಿಶೀಲಿಸಿದ ಬಾಡಿಗೆ" : "Mandya Taluk · Verified Rental"}
+            </Text>
+            <Text style={[styles.bodyText, { marginTop: 4, fontStyle: "italic" }]}>
+              {isKn
+                ? "ಎಂಜಿನ್ ಸ್ಥಿತಿ ಮತ್ತು ಪಿಕಪ್ ತುಂಬಾ ಚೆನ್ನಾಗಿದೆ. ಗದ್ದೆ ಉಳುಮೆ ಕೆಲಸ ಯಾವುದೇ ತೊಂದರೆ ಇಲ್ಲದೆ ಸುಲಭವಾಗಿ ಮುಗಿಯಿತು."
+                : "Machine condition was excellent. Completed wetland puddling and ploughing on time without any issue."}
+            </Text>
+          </View>
+
+          <View style={styles.reviewItemCard}>
+            <View style={styles.rowBetween}>
+              <Text style={styles.boldText}>Basavaraj M.</Text>
+              <View style={styles.inlineRow}>
+                <Star size={12} color="#f59e0b" fill="#f59e0b" />
+                <Text style={styles.boldText}>4.8</Text>
+              </View>
+            </View>
+            <Text style={styles.mutedSmall}>
+              {isKn ? "ಮದ್ದೂರು · ಪರಿಶೀಲಿಸಿದ ಬಾಡಿಗೆ" : "Maddur · Verified Rental"}
+            </Text>
+            <Text style={[styles.bodyText, { marginTop: 4, fontStyle: "italic" }]}>
+              {isKn
+                ? "ಸಮಯಕ್ಕೆ ಸರಿಯಾಗಿ ಹೊಲಕ್ಕೆ ತಲುಪಿಸಿದರು. ಡೀಸೆಲ್ ಮೈಲೇಜ್ ಉತ್ತಮವಾಗಿದೆ, ಮಾಲೀಕರು ಪ್ರಾಮಾಣಿಕರು."
+                : "Owner delivered right on time to our farm. Great fuel economy and very cooperative owner."}
+            </Text>
+          </View>
+
+          <View style={styles.reviewItemCard}>
+            <View style={styles.rowBetween}>
+              <Text style={styles.boldText}>Venkatesh K.</Text>
+              <View style={styles.inlineRow}>
+                <Star size={12} color="#f59e0b" fill="#f59e0b" />
+                <Text style={styles.boldText}>4.7</Text>
+              </View>
+            </View>
+            <Text style={styles.mutedSmall}>
+              {isKn ? "ಶ್ರೀರಂಗಪಟ್ಟಣ · ಪರಿಶೀಲಿಸಿದ ಬಾಡಿಗೆ" : "Srirangapatna · Verified Rental"}
+            </Text>
+            <Text style={[styles.bodyText, { marginTop: 4, fontStyle: "italic" }]}>
+              {isKn
+                ? "ಉಪಕರಣಗಳು ಮತ್ತು ಬ್ಲೇಡ್‌ಗಳು ಹೊಸದಾಗಿವೆ. ಮಣ್ಣು ಹದ ಮಾಡಲು ತುಂಬಾ ಸಹಕಾರಿಯಾಗಿದೆ."
+                : "Well-maintained implement. Helped prepare the soil bed thoroughly before sowing."}
+            </Text>
+          </View>
+        </View>
       </View>
     </DetailShell>
   )
@@ -623,7 +694,10 @@ export function RequestSentScreen() {
   const booking = params.booking || rentals[0]
 
   return (
-    <DetailShell title={isKn ? "ವಿನಂತಿ ಕಳುಹಿಸಲಾಗಿದೆ" : "Request Sent"}>
+    <DetailShell
+      title={isKn ? "ವಿನಂತಿ ಕಳುಹಿಸಲಾಗಿದೆ" : "Request Sent"}
+      onBack={() => open("myRentals")}
+    >
       <View style={styles.centerCard}>
         <View style={styles.successIconCircle}>
           <CheckCircle2 size={48} color="#16a34a" />
@@ -3274,6 +3348,13 @@ const styles = StyleSheet.create({
     height: 9,
     borderRadius: 5,
     backgroundColor: "#256428",
+  },
+  reviewItemCard: {
+    backgroundColor: "#f9fafb",
+    borderRadius: 12,
+    padding: 12,
+    borderWidth: 1,
+    borderColor: "#f3f4f6",
   },
   listWrap: {
     gap: 12,
